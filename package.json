@@ -1,0 +1,16 @@
+{
+  "name": "bestix-afk-controller",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Telegram-controlled Minecraft Java AFK session controller",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "mineflayer": "^4.31.0"
+  }
+}
