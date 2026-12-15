@@ -15,7 +15,7 @@ app.get("/healthz", (_req, res) => res.json({ ok: true, service: "bestix-afk-con
 
 app.use("/v1", (req, res, next) => {
   if (!CONTROL_TOKEN) return res.status(503).json({ ok: false, error: "CONTROL_TOKEN is not configured" });
-  const supplied = String(req.get("authorization") || "").replace(/^Bearer\s+/i, "");
+  const supplied = String(req.get("authorization") || "").replace(/^Bearer\s+/i, "") || String(req.body?.token || "");
   if (!safeTokenMatch(supplied, CONTROL_TOKEN)) return res.status(401).json({ ok: false, error: "Unauthorized" });
   next();
 });
