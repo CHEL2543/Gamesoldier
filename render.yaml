@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: bestix-afk-controller-v2
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: CONTROL_TOKEN
+        sync: false
