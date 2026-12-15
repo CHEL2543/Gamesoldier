@@ -66,7 +66,9 @@ function publicState(s) {
   };
 }
 
-app.get("/v1/status", (_req, res) => res.json({ ok: true, sessions: [...sessions.values()].map(publicState) }));
+const statusHandler = (_req, res) => res.json({ ok: true, sessions: [...sessions.values()].map(publicState) });
+app.get("/v1/status", statusHandler);
+app.post("/v1/status", statusHandler);
 
 app.post("/v1/connect", (req, res) => {
   try {
